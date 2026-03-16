@@ -22,7 +22,7 @@
 
             <!-- Sign In Form -->
             <div id="signin-form" class="p-6">
-                <form method="post" action="">
+                <form method="post" action="{% url 'student_login' %}">
                     {%csrf_token%}
                     <div class="space-y-4">
                         <div>
@@ -61,7 +61,7 @@
 
             <!-- Sign Up Form -->
             <div id="signup-form" class="p-6 hidden">
-                <form method="post" action="">
+                <form method="post" action="{% url 'student_register' %}">
                     {%csrf_token%}
                     <div class="space-y-4">
                         <div>

@@ -78,7 +78,31 @@ class Lessons(models.Model):
         return self.title
     
 
+class Cart(models.Model):
+    student=models.ForeignKey(User,on_delete=models.CASCADE,related_name="student_cart")
+    course=models.ForeignKey(Courses,on_delete=models.CASCADE,related_name="cart")
 
-# course-python fullstck,bootsrap5
-# modules -1)introduction to python -lessons : data types,looping statements
-# , core python,oop
+    def __str__(self):
+        return f"{self.student.username} - {self.course.title}"
+    
+
+class Order(models.Model):
+    student=models.ForeignKey(User,on_delete=models.CASCADE,related_name="student_order")
+    course=models.ManyToManyField(Courses,related_name="user_courses")
+    total=models.DecimalField(decimal_places=2,max_digits=10)
+    is_paid=models.BooleanField(default=False)
+    rzp_order_id=models.CharField(max_length=100)
+    date=models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student.username}"
+    
+
+class Wishlist(models.Model):
+    student=models.ForeignKey(User,on_delete=models.CASCADE,related_name="student_wishlist")
+    course=models.ForeignKey(Courses,on_delete=models.CASCADE,related_name="wishlist")
+
+    def __str__(self):
+        return f"{self.student.username} - {self.course.title}"
+
+

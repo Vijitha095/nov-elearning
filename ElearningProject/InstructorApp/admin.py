@@ -1,5 +1,5 @@
 from django.contrib import admin
-from InstructorApp.models import Category,Courses,Modules,Lessons
+from InstructorApp.models import Category,Courses,Modules,Lessons,Order
 # Register your models here.
 admin.site.register(Category)
 
@@ -20,3 +20,6 @@ admin.site.register(Modules,ModuleAdmin)
 class LessonAdmin(admin.ModelAdmin):
     exclude=['order']
 admin.site.register(Lessons,LessonAdmin)
+
+
+admin.site.register(Order)
